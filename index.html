@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Materi Latar Belakang Penelitian</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #3b82f6;
+      --secondary: #10b981;
+      --light: #f8fafc;
+      --dark: #1f2937;
+      --gray: #6b7280;
+      --gray-light: #e5e7eb;
+      --accent-qual: #8b5cf6;
+      --accent-quant: #ef4444;
+      --accent-rd: #f59e0b;
+      --shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+      --shadow-hover: 0 15px 35px rgba(0, 0, 0, 0.1);
+      --radius: 12px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #f0f9ff 0%, #fef7ff 100%);
+      color: var(--dark);
+      line-height: 1.7;
+      padding: 20px;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 40px;
+      padding: 30px 20px;
+      background: white;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: linear-gradient(90deg, var(--accent-qual), var(--accent-quant), var(--accent-rd));
+    }
+
+    h1 {
+      color: var(--primary);
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .subtitle {
+      color: var(--gray);
+      font-size: 1.1rem;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    /* Filter Buttons */
+    .filter-container {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      padding: 12px 24px;
+      border: none;
+      border-radius: 50px;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: var(--shadow);
+    }
+
+    .filter-btn i {
+      font-size: 1.1rem;
+    }
+
+    .filter-btn.active {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .btn-qual {
+      background-color: var(--accent-qual);
+      color: white;
+    }
+
+    .btn-quant {
+      background-color: var(--accent-quant);
+      color: white;
+    }
+
+    .btn-rd {
+      background-color: var(--accent-rd);
+      color: white;
+    }
+
+    .btn-all {
+      background-color: var(--primary);
+      color: white;
+    }
+
+    .btn-qual:hover, .btn-quant:hover, .btn-rd:hover, .btn-all:hover {
+      opacity: 0.9;
+      transform: translateY(-3px);
+    }
+
+    /* Sections */
+    .section {
+      background: white;
+      border-radius: var(--radius);
+      padding: 30px;
+      box-shadow: var(--shadow);
+      margin-bottom: 30px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      border-top: 4px solid var(--primary);
+    }
+
+    .section:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    h2 {
+      color: var(--primary);
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    h2 i {
+      font-size: 1.5rem;
+    }
+
+    h3 {
+      color: var(--dark);
+      font-size: 1.3rem;
+      margin: 25px 0 15px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--gray-light);
+    }
+
+    /* Research Cards Container */
+    .research-cards-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 25px;
+      margin-top: 20px;
+    }
+
+    .research-card {
+      background: white;
+      border-radius: var(--radius);
+      padding: 25px;
+      box-shadow: var(--shadow);
+      border-top: 4px solid;
+      transition: all 0.3s ease;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .research-card.hidden {
+      display: none;
+    }
+
+    .research-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .qualitative {
+      border-top-color: var(--accent-qual);
+    }
+
+    .quantitative {
+      border-top-color: var(--accent-quant);
+    }
+
+    .rd {
+      border-top-color: var(--accent-rd);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .card-header h3 {
+      margin: 0;
+      padding: 0;
+      border: none;
+    }
+
+    .icon-container {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.5rem;
+    }
+
+    .qualitative .icon-container {
+      background: var(--accent-qual);
+    }
+
+    .quantitative .icon-container {
+      background: var(--accent-quant);
+    }
+
+    .rd .icon-container {
+      background: var(--accent-rd);
+    }
+
+    .paragraph-example {
+      margin: 20px 0;
+      padding: 20px;
+      border-radius: 8px;
+      position: relative;
+    }
+
+    .qualitative .paragraph-example {
+      background: rgba(139, 92, 246, 0.08);
+      border-left: 4px solid var(--accent-qual);
+    }
+
+    .quantitative .paragraph-example {
+      background: rgba(239, 68, 68, 0.08);
+      border-left: 4px solid var(--accent-quant);
+    }
+
+    .rd .paragraph-example {
+      background: rgba(245, 158, 11, 0.08);
+      border-left: 4px solid var(--accent-rd);
+    }
+
+    .paragraph-label {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .qualitative .paragraph-label {
+      background: var(--accent-qual);
+      color: white;
+    }
+
+    .quantitative .paragraph-label {
+      background: var(--accent-quant);
+      color: white;
+    }
+
+    .rd .paragraph-label {
+      background: var(--accent-rd);
+      color: white;
+    }
+
+    .quote {
+      background: rgba(255, 255, 255, 0.7);
+      padding: 10px 15px;
+      margin: 10px 0;
+      border-radius: 6px;
+      border-left: 3px solid var(--gray);
+      font-style: italic;
+    }
+
+    .quote::before {
+      content: '"';
+      font-size: 1.5rem;
+      color: var(--gray);
+      margin-right: 5px;
+    }
+
+    /* Structure List */
+    .structure-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 15px;
+      margin: 20px 0;
+    }
+
+    .structure-item {
+      background: var(--light);
+      padding: 15px;
+      border-radius: 8px;
+      text-align: center;
+      border-left: 4px solid var(--primary-light);
+      transition: transform 0.3s ease;
+    }
+
+    .structure-item:hover {
+      transform: translateY(-5px);
+    }
+
+    .structure-item .number {
+      display: inline-block;
+      width: 30px;
+      height: 30px;
+      background: var(--primary);
+      color: white;
+      border-radius: 50%;
+      line-height: 30px;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .structure-item p {
+      font-weight: 500;
+      color: var(--dark);
+    }
+
+    .explanation-box {
+      background: var(--light);
+      border-radius: 10px;
+      padding: 20px;
+      margin: 20px 0;
+      border-left: 5px solid var(--secondary);
+    }
+
+    .explanation-box p {
+      margin-bottom: 10px;
+    }
+
+    .note {
+      background: #fef3c7;
+      border-radius: 8px;
+      padding: 15px;
+      margin-top: 25px;
+      border-left: 4px solid #f59e0b;
+    }
+
+    .note-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      color: #92400e;
+    }
+
+    .note-header i {
+      font-size: 1.2rem;
+    }
+
+    .principles {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 15px;
+      margin-top: 15px;
+    }
+
+    .principle {
+      background: white;
+      padding: 15px;
+      border-radius: 8px;
+      text-align: center;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+      transition: transform 0.3s ease;
+    }
+
+    .principle:hover {
+      transform: translateY(-5px);
+    }
+
+    .principle i {
+      font-size: 1.5rem;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+
+    /* Selected Research Indicator */
+    .selected-research-indicator {
+      text-align: center;
+      margin: 20px 0;
+      padding: 15px;
+      background: white;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      display: none;
+    }
+
+    .selected-research-indicator.show {
+      display: block;
+      animation: fadeIn 0.5s ease;
+    }
+
+    .indicator-content {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+    }
+
+    .indicator-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.8rem;
+    }
+
+    .indicator-text h3 {
+      margin: 0;
+      padding: 0;
+      border: none;
+    }
+
+    .indicator-text p {
+      color: var(--gray);
+      margin-top: 5px;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      padding: 20px;
+      color: var(--gray);
+      font-size: 0.9rem;
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(-20px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .research-cards-container {
+        grid-template-columns: 1fr;
+      }
+      
+      .structure-list, .principles {
+        grid-template-columns: 1fr;
+      }
+      
+      h1 {
+        font-size: 2rem;
+      }
+      
+      .section {
+        padding: 20px;
+      }
+      
+      .filter-container {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      .filter-btn {
+        width: 100%;
+        max-width: 300px;
+        justify-content: center;
+      }
+      
+      .indicator-content {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1><i class="fas fa-search"></i> Materi: Latar Belakang Penelitian</h1>
+      <p class="subtitle">Panduan lengkap menyusun latar belakang penelitian yang efektif untuk berbagai jenis penelitian akademik</p>
+    </header>
+
+    <!-- Filter Buttons -->
+    <div class="filter-container">
+      <button class="filter-btn btn-all active" data-filter="all">
+        <i class="fas fa-layer-group"></i> Semua Jenis
+      </button>
+      <button class="filter-btn btn-qual" data-filter="qualitative">
+        <i class="fas fa-comments"></i> Kualitatif
+      </button>
+      <button class="filter-btn btn-quant" data-filter="quantitative">
+        <i class="fas fa-chart-bar"></i> Kuantitatif
+      </button>
+      <button class="filter-btn btn-rd" data-filter="rd">
+        <i class="fas fa-tools"></i> R&D
+      </button>
+    </div>
+
+    <!-- Selected Research Indicator -->
+    <div class="selected-research-indicator" id="selectedIndicator">
+      <div class="indicator-content">
+        <div class="indicator-icon" id="indicatorIcon">
+          <i class="fas fa-layer-group"></i>
+        </div>
+        <div class="indicator-text">
+          <h3 id="indicatorTitle">Menampilkan Semua Jenis Penelitian</h3>
+          <p id="indicatorDescription">Klik tombol di atas untuk memfilter jenis penelitian tertentu</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 1: Struktur Umum (Selalu Ditampilkan) -->
+    <section class="section" id="structureSection">
+      <h2><i class="fas fa-sitemap"></i> Struktur Umum Latar Belakang Penelitian</h2>
+      
+      <div class="explanation-box">
+        <p><strong>Paragraf ideal dalam latar belakang penelitian</strong> terdiri dari 5-7 kalimat yang padat dan informatif. Setiap paragraf harus memuat minimal <strong>2 kalimat berkutipan</strong> dari referensi terbaru (5 tahun terakhir) untuk memperkuat argumen dengan data aktual. Penting untuk dicatat bahwa <strong>kalimat pertama dan terakhir</strong> setiap paragraf harus berasal dari pemikiran peneliti sendiri, bukan kutipan, untuk menunjukkan orisinalitas dan kemampuan analitis.</p>
+      </div>
+      
+      <h3>Urutan Penyusunan</h3>
+      <div class="structure-list">
+        <div class="structure-item">
+          <div class="number">1</div>
+          <p>Fenomena Umum</p>
+        </div>
+        <div class="structure-item">
+          <div class="number">2</div>
+          <p>Fokus Masalah</p>
+        </div>
+        <div class="structure-item">
+          <div class="number">3</div>
+          <p>Urgensi & Data Pendukung</p>
+        </div>
+        <div class="structure-item">
+          <div class="number">4</div>
+          <p>Kesenjangan Riset (Research Gap)</p>
+        </div>
+        <div class="structure-item">
+          <div class="number">5</div>
+          <p>Tujuan & Manfaat Penelitian</p>
+        </div>
+      </div>
+      
+      <div class="note">
+        <div class="note-header">
+          <i class="fas fa-lightbulb"></i>
+          <h3>Prinsip Penting Penyusunan</h3>
+        </div>
+        <div class="principles">
+          <div class="principle">
+            <i class="fas fa-quote-left"></i>
+            <p>Mulai dengan kalimat sendiri, akhiri dengan kalimat sendiri</p>
+          </div>
+          <div class="principle">
+            <i class="fas fa-book"></i>
+            <p>Minimal 2 kutipan per paragraf (5 tahun terakhir)</p>
+          </div>
+          <div class="principle">
+            <i class="fas fa-ruler-combined"></i>
+            <p>5-7 kalimat per paragraf ideal</p>
+          </div>
+          <div class="principle">
+            <i class="fas fa-arrow-right"></i>
+            <p>Alur logis dari umum ke khusus</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Contoh Detail Per Jenis Penelitian -->
+    <section class="section" id="examplesSection">
+      <h2><i class="fas fa-file-alt"></i> Contoh Detail Per Jenis Penelitian</h2>
+      <p>Berikut adalah contoh lengkap latar belakang penelitian untuk tiga jenis penelitian utama dengan penjelasan detail setiap paragraf:</p>
+      
+      <div class="research-cards-container">
+        <!-- Penelitian Kualitatif -->
+        <div class="research-card qualitative" data-type="qualitative">
+          <div class="card-header">
+            <div class="icon-container">
+              <i class="fas fa-comments"></i>
+            </div>
+            <h3>Penelitian Kualitatif</h3>
+          </div>
+          
+          <p><strong>Tema:</strong> Pembentukan Identitas Remaja di Media Sosial</p>
+          
+          <div class="paragraph-example">
+            <span class="paragraph-label">Paragraf 1: Fenomena Umum</span>
+            <p>Perkembangan teknologi digital telah mengubah secara fundamental cara remaja berinteraksi dan mengekspresikan diri di era kontemporer. Media sosial khususnya menjadi ruang yang tidak terpisahkan dari kehidupan sehari-hari, di mana identitas diri tidak hanya dibentuk tetapi juga terus-menerus dinegosiasikan. Menurut Smith (2022), platform digital telah menciptakan ekosistem baru untuk eksplorasi identitas di kalangan generasi Z. Penelitian Johnson et al. (2023) juga mengkonfirmasi bahwa 89% remaja menggunakan media sosial sebagai sarana utama mengekspresikan diri. Fenomena ini menunjukkan pergeseran signifikan dari pembentukan identitas tradisional ke bentuk yang lebih cair dan multidimensi.</p>
+          </div>
+          
+          <div class="paragraph-example">
+            <span class="paragraph-label">Paragraf 2: Fokus Masalah</span>
+            <p>Meskipun media sosial menawarkan ruang ekspresi yang luas, banyak remaja mengalami kesulitan dalam menyeimbangkan identitas virtual dengan identitas nyata mereka. Ketidaksesuaian antara persona online dan offline dapat menimbulkan disonansi kognitif yang memengaruhi kesejahteraan psikologis. Studi oleh Williams (2023) menemukan bahwa 65% remaja melaporkan merasa "berbeda" antara diri online dan offline mereka. Lebih lanjut, penelitian Lee dan Kim (2024) menunjukkan bahwa tekanan untuk menjaga konsistensi identitas di berbagai platform menciptakan kecemasan tersendiri. Permasalahan ini menjadi semakin kompleks seiring dengan intensitas penggunaan media sosial yang terus meningkat.</p>
+          </div>
+          
+          <div class="paragraph-example">
+            <span class="paragraph-label">Paragraf 3: Urgensi & Data Pendukung</span>
+            <p>Urgensi untuk memahami dinamika pembentukan identitas di media sosial semakin nyata melihat data penggunaan yang terus meningkat. Survei Kominfo (2024) mengungkapkan bahwa 78% remaja Indonesia menghabiskan lebih dari 4 jam sehari di platform media sosial. Temuan serupa dilaporkan oleh Global Digital Report (2023) yang mencatat Indonesia sebagai salah satu negara dengan engagement media sosial tertinggi di dunia. Data dari Pusat Kajian Remaja (2023) menunjukkan bahwa 72% remaja mengaku media sosial "sangat mempengaruhi" cara mereka memandang diri sendiri. Kenyataan ini menggarisbawahi pentingnya pendalaman makna dan proses dibalik angka-angka statistik tersebut.</p>
+          </div>
+          
+          <div class="paragraph-example">
+            <span class="paragraph-label">Paragraf 4: Kesenjangan Riset</span>
+            <p>Meskipun banyak penelitian mengkaji penggunaan media sosial secara kuantitatif, masih terbatas studi yang mendalami makna subjektif pembentukan identitas dari perspektif remaja sendiri. Penelitian sebelumnya seperti yang dilakukan oleh Chen (2021) lebih fokus pada dampak waktu layar terhadap prestasi akademik. Sementara itu, studi Miller (2022) membahas pola penggunaan media sosial tanpa mengeksplorasi dimensi eksistensial dibaliknya. Kesenjangan ini juga terlihat dalam konteks lokal, di mana penelitian tentang identitas digital remaja Indonesia masih jarang mengadopsi pendekatan fenomenologis. Oleh karena itu, diperlukan pendekatan yang mampu mengungkap makna dan esensi pengalaman remaja secara mendalam.</p>
+          </div>
+          
+          <div class="paragraph-example">
+            <span class="paragraph-label">Paragraf 5: Tujuan & Manfaat</span>
+            <p>Berdasarkan fenomena, masalah, dan kesenjangan yang telah diuraikan, penelitian ini bertujuan untuk memahami secara mendalam proses pembentukan identitas remaja dalam konteks media sosial dari perspektif mereka sendiri. Secara praktis, temuan penelitian ini diharapkan dapat menjadi masukan bagi orang tua dan pendidik dalam mendampingi remaja menggunakan media sosial secara sehat. Pada tingkat teoritis, penelitian ini akan berkontribusi pada pengembangan konsep identitas digital dalam konteks sosiokultural Indonesia. Dengan pendekatan fenomenologis, penelitian ini berupaya memberikan pemahaman holistik tentang bagaimana remaja memaknai dan mengonstruksi identitas mereka di ruang digital.</p>
+          </div>
+        </div>
+        
+        <!-- Penelitian Kuantitatif -->
+        <div class="research-card quantitative" data-type="quantitative">
+          <div class="card-header">
+            <div class="icon-container">
+              <i class="fas fa-chart-bar"></i>
+            </div>
+            <h3>Penelitian Kuantitatif</h3>
+          </div>
+          
+          <p><strong>Tema:</strong> Pengaruh Gaya Belajar terhadap Motivasi Belajar Siswa</p>
+          
+          <div class="paragraph-example">
+            <span class="paragraph-label">Paragraf 1: Fenomena Umum</span>
+            <p>Dalam konteks pendidikan abad ke-21, motivasi belajar diakui sebagai faktor prediktif utama terhadap keberhasilan akademik siswa. Kemampuan untuk mempertahankan motivasi intrinsik menjadi semakin penting di tengah banyaknya distraksi dan tuntutan pembelajaran yang kompleks. Menurut penelitian Deci dan Ryan (2020), motivasi autonomus berkorelasi positif dengan prestasi belajar dan ketahanan akademik. Temuan serupa dilaporkan oleh Wigfield et al. (2021) yang menemukan bahwa siswa dengan motivasi tinggi menunjukkan ketekunan lebih besar dalam menghadapi tantangan belajar. Fenomena ini menegaskan peran sentral motivasi dalam ekosistem pembelajaran modern.</p>
+          </div>
+          
+          <div class="paragraph-example">
+            <span class="paragraph-label">Paragraf 2: Fokus Masalah</span>
+            <p>Meskipun pentingnya motivasi telah banyak dikaji, rendahnya tingkat motivasi belajar tetap menjadi masalah kronis di banyak sekolah menengah atas. Observasi awal di beberapa sekolah menunjukkan bahwa sebagian besar siswa mengalami penurunan motivasi seiring meningkatnya tuntutan akademik. Studi oleh Putra dan Sari (2023) mengungkapkan bahwa hanya 42% siswa SMA di Jakarta yang memiliki motivasi belajar tinggi. Lebih memprihatinkan, penelitian Lestari (2024) menemukan bahwa 58% siswa mengaku belajar hanya untuk memenuhi kewajiban, bukan didorong ketertarikan intrinsik. Situasi ini mengindikasikan perlunya intervensi berbasis bukti untuk meningkatkan motivasi belajar siswa.</p>
+          </div>
+          
+          <div class="paragraph-example">
+            <span class="paragraph-label">Paragraf 3: Urgensi & Data Pendukung</span>
+            <p>Urgensi untuk menangani masalah motivasi belajar semakin nyata ketika melihat data prestasi akademik yang belum optimal. Data Dinas Pendidikan Provinsi Jawa Barat (2024) menunjukkan bahwa hanya 45% siswa SMA mencapai Kriteria Ketuntasan Minimal (KKM) pada mata pelajaran sains. Hasil serupa dilaporkan oleh Assessment Center Kemdikbud (2023) yang menemukan bahwa 52% siswa memiliki motivasi belajar di bawah rata-rata nasional. Survei nasional oleh Pusat Penelitian Pendidikan (2024) juga mengkonfirmasi bahwa motivasi belajar merupakan prediktor terkuat terhadap pencapaian akademik. Data-data ini menggarisbawahi perlunya identifikasi faktor-faktor yang dapat meningkatkan motivasi belajar.</p>
+          </div>
+          
+          <div class="paragraph-example">
+            <span class="paragraph-label">Paragraf 4: Kesenjangan Riset</span>
+            <p>Meskipun banyak penelitian mengkaji faktor-faktor yang memengaruhi motivasi belajar, belum banyak yang meneliti secara spesifik pengaruh gaya belajar terhadap motivasi dalam konteks kurikulum merdeka. Penelitian sebelumnya seperti yang dilakukan oleh Santoso (2022) lebih fokus pada pengaruh metode pembelajaran terhadap motivasi. Sementara itu, studi Wijaya (2023) membahas hubungan lingkungan belajar dengan motivasi tanpa mempertimbangkan variabel gaya belajar sebagai mediator. Terbatasnya penelitian yang menguji hubungan langsung antara preferensi modalitas belajar (visual, auditori, kinestetik) dengan tingkat motivasi intrinsik menciptakan kesenjangan penting yang perlu diisi.</p>
+          </div>
+          
+          <div class="paragraph-example">
+            <span class="paragraph-label">Paragraf 5: Tujuan & Manfaat</span>
+            <p>Berdasarkan uraian di atas, penelitian ini bertujuan untuk menguji pengaruh gaya belajar terhadap motivasi belajar siswa SMA Negeri 3 Bandung. Secara praktis, hasil penelitian ini diharapkan dapat menjadi dasar bagi guru dalam merancang pembelajaran yang sesuai dengan preferensi belajar siswa, sehingga dapat meningkatkan motivasi intrinsik mereka. Pada tingkat teoritis, penelitian ini akan menguji dan memperluas model self-determination theory dalam konteks pendidikan Indonesia. Dengan pendekatan kuantitatif eksplanatori, penelitian ini diharapkan dapat memberikan bukti empiris tentang hubungan antara gaya belajar dan motivasi, serta rekomendasi intervensi yang efektif.</p>
+          </div>
+        </div>
+        
+        <!-- Research & Development -->
+        <div class="research-card rd" data-type="rd">
+          <div class="card-header">
+            <div class="icon-container">
+              <i class="fas fa-tools"></i>
+            </div>
+            <h3>Research & Development (R&D)</h3>
+          </div>
+          
+          <p><strong>Tema:</strong> Pengembangan Media Pembelajaran Berbasis Android</p>
+          
+          <div class="paragraph-example">
+            <span class="paragraph-label">Paragraf 1: Fenomena Umum</span>
+            <p>Transformasi digital dalam pendidikan telah membawa paradigma baru dimana teknologi tidak lagi sekadar pelengkap, tetapi menjadi inti dari proses pembelajaran. Pembelajaran abad ke-21 menuntut pendekatan yang interaktif, kontekstual, dan sesuai dengan karakteristik generasi digital native. Menurut UNESCO (2023), integrasi teknologi dalam pendidikan telah meningkatkan aksesibilitas dan personalisasi pembelajaran. Penelitian oleh Huang et al. (2022) juga menunjukkan bahwa pembelajaran berbasis digital meningkatkan engagement siswa sebesar 40% dibanding metode tradisional. Pergeseran ini menciptakan peluang sekaligus tantangan dalam mengembangkan media pembelajaran yang efektif dan relevan.</p>
+          </div>
+          
+          <div class="paragraph-example">
+            <span class="paragraph-label">Paragraf 2: Fokus Masalah</span>
+            <p>Meskipun tuntutan akan pembelajaran digital semakin tinggi, ketersediaan media pembelajaran yang berkualitas dan sesuai dengan kurikulum masih sangat terbatas. Observasi di beberapa sekolah menunjukkan bahwa mayoritas guru masih mengandalkan metode ceramah dan media statis seperti PowerPoint yang kurang interaktif. Studi oleh Rahman dan Fitriani (2023) menemukan bahwa 68% guru mengalami kesulitan mengembangkan media pembelajaran digital yang sesuai dengan materi ajar. Lebih lanjut, penelitian Suryani (2024) mengungkapkan bahwa 74% media pembelajaran yang tersedia tidak sepenuhnya sesuai dengan karakteristik siswa lokal. Kondisi ini mengakibatkan pembelajaran yang kurang optimal dan tidak memanfaatkan potensi teknologi secara maksimal.</p>
+          </div>
+          
+          <div class="paragraph-example">
+            <span class="paragraph-label">Paragraf 3: Urgensi & Data Pendukung</span>
+            <p>Urgensi pengembangan media pembelajaran digital semakin nyata ketika melihat data engagement siswa dan tantangan pembelajaran selama ini. Hasil observasi di SMA Negeri 5 Surabaya (2024) menunjukkan bahwa 72% siswa merasa bosan dengan media pembelajaran konvensional yang digunakan. Survei nasional oleh Kemdikbudristek (2023) mengungkapkan bahwa hanya 34% sekolah yang memiliki media pembelajaran digital yang memadai untuk mendukung kurikulum merdeka. Data dari Pusat Assesmen dan Pembelajaran (2024) juga menunjukkan bahwa pembelajaran dengan media interaktif meningkatkan retensi memori siswa sebesar 55% dibanding metode tradisional. Fakta-fakta ini menunjukkan kebutuhan mendesak akan pengembangan media pembelajaran yang inovatif.</p>
+          </div>
+          
+          <div class="paragraph-example">
+            <span class="paragraph-label">Paragraf 4: Kesenjangan Riset</span>
+            <p>Meskipun telah banyak aplikasi pembelajaran tersedia, masih sangat terbatas media pembelajaran digital yang dikembangkan khusus sesuai dengan karakteristik siswa Indonesia dan kurikulum nasional. Studi sebelumnya seperti yang dilakukan oleh Lee (2022) lebih fokus pada adaptasi media pembelajaran internasional tanpa modifikasi budaya yang memadai. Sementara itu, penelitian Zhang (2023) mengembangkan media pembelajaran tanpa melibatkan pengguna (guru dan siswa) dalam proses desainnya. Kesenjangan juga terlihat dalam aspek evaluasi, dimana banyak pengembangan media tidak diuji secara komprehensif terhadap efektivitas pembelajarannya. Oleh karena itu, diperlukan pengembangan media yang kontekstual dan melalui proses R&D yang sistematis.</p>
+          </div>
+          
+          <div class="paragraph-example">
+            <span class="paragraph-label">Paragraf 5: Tujuan & Manfaat</span>
+            <p>Berdasarkan identifikasi masalah dan kesenjangan di atas, penelitian ini bertujuan untuk mengembangkan media pembelajaran biologi berbasis Android yang valid, praktis, dan efektif untuk siswa SMA kelas X. Secara praktis, produk yang dihasilkan diharapkan dapat menjadi alternatif media pembelajaran yang interaktif dan mudah diakses oleh guru dan siswa. Pada tingkat teoritis, penelitian ini akan berkontribusi pada pengembangan model pengembangan media pembelajaran digital dengan pendekatan design-based research. Melalui proses R&D yang sistematis sesuai model Borg & Gall, penelitian ini diharapkan menghasilkan produk media pembelajaran yang teruji dan dapat diimplementasikan secara luas dalam konteks pendidikan Indonesia.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <footer>
+      <p>© 2026 Materi Penyusunan Latar Belakang Penelitian | Ditinjau ulang untuk keperluan akademik</p>
+      <p style="margin-top: 10px; font-size: 0.8rem;">Catatan: Semua kutipan dalam contoh ini adalah fiktif dan hanya untuk tujuan ilustrasi</p>
+    </footer>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // Element references
+      const filterButtons = document.querySelectorAll('.filter-btn');
+      const researchCards = document.querySelectorAll('.research-card');
+      const selectedIndicator = document.getElementById('selectedIndicator');
+      const indicatorIcon = document.getElementById('indicatorIcon');
+      const indicatorTitle = document.getElementById('indicatorTitle');
+      const indicatorDescription = document.getElementById('indicatorDescription');
+      
+      // Data for indicators
+      const indicatorData = {
+        'all': {
+          icon: 'fas fa-layer-group',
+          title: 'Menampilkan Semua Jenis Penelitian',
+          description: 'Klik tombol di atas untuk memfilter jenis penelitian tertentu',
+          color: '#1e3a8a'
+        },
+        'qualitative': {
+          icon: 'fas fa-comments',
+          title: 'Penelitian Kualitatif',
+          description: 'Fokus pada pemahaman mendalam dan makna subjektif',
+          color: '#8b5cf6'
+        },
+        'quantitative': {
+          icon: 'fas fa-chart-bar',
+          title: 'Penelitian Kuantitatif',
+          description: 'Fokus pada pengukuran dan analisis statistik',
+          color: '#ef4444'
+        },
+        'rd': {
+          icon: 'fas fa-tools',
+          title: 'Research & Development (R&D)',
+          description: 'Fokus pada pengembangan produk dan inovasi',
+          color: '#f59e0b'
+        }
+      };
+      
+      // Initial animation for cards
+      researchCards.forEach(card => {
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(20px)';
+        card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+        
+        // Animate each card with delay
+        setTimeout(() => {
+          card.style.opacity = '1';
+          card.style.transform = 'translateY(0)';
+        }, 100 * Array.from(researchCards).indexOf(card));
+      });
+      
+      // Filter function
+      function filterResearch(type) {
+        // Update active button
+        filterButtons.forEach(btn => {
+          if (btn.dataset.filter === type) {
+            btn.classList.add('active');
+          } else {
+            btn.classList.remove('active');
+          }
+        });
+        
+        // Update indicator
+        const data = indicatorData[type];
+        indicatorIcon.innerHTML = `<i class="${data.icon}"></i>`;
+        indicatorIcon.style.backgroundColor = data.color;
+        indicatorTitle.textContent = data.title;
+        indicatorDescription.textContent = data.description;
+        
+        // Show indicator with animation
+        selectedIndicator.classList.add('show');
+        
+        // Filter cards
+        researchCards.forEach(card => {
+          if (type === 'all' || card.dataset.type === type) {
+            card.classList.remove('hidden');
+            // Animate card appearance
+            card.style.animation = 'slideIn 0.5s ease forwards';
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+        
+        // Animate examples section
+        const examplesSection = document.getElementById('examplesSection');
+        examplesSection.style.animation = 'none';
+        setTimeout(() => {
+          examplesSection.style.animation = 'fadeIn 0.5s ease';
+        }, 10);
+      }
+      
+      // Add event listeners to filter buttons
+      filterButtons.forEach(button => {
+        button.addEventListener('click', function() {
+          const filterType = this.dataset.filter;
+          filterResearch(filterType);
+        });
+      });
+      
+      // Add hover effects to cards
+      researchCards.forEach(card => {
+        card.addEventListener('mouseenter', function() {
+          this.style.zIndex = '10';
+        });
+        
+        card.addEventListener('mouseleave', function() {
+          this.style.zIndex = '1';
+        });
+      });
+      
+      // Initialize with 'all' filter
+      filterResearch('all');
+    });
+  </script>
+</body>
+</html>
